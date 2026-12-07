@@ -1,0 +1,278 @@
+{
+  "recordedAt": "2026-12-06T07:24:39.776Z",
+  "policy": {
+    "referenceDate": "2026-12-01",
+    "minimumAge": 16
+  },
+  "environment": {
+    "node": "v24.18.0",
+    "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+    "logicalProcessors": 8,
+    "memoryBytes": 17007882240,
+    "os": "Windows_NT",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "dependencies": {
+      "circom2": "0.2.23",
+      "circomlib": "2.0.5",
+      "circomlibjs": "0.1.7",
+      "playwright-core": "1.65.2",
+      "snarkjs": "0.7.6"
+    }
+  },
+  "methodology": {
+    "repetitions": 10,
+    "warmupExcluded": 1,
+    "proving": "Node.js fullProve: witness calculation, local WASM/zkey loading, proof generation; excludes issuance, setup and HTTP",
+    "verification": "Server groth16.verify only, resident verification key; excludes HTTP and policy checks",
+    "execution": "Sequential, single host, no CPU isolation"
+  },
+  "build": {
+    "compiler": "circom compiler 2.2.3",
+    "setup": "Local single-operator experimental setup; not a production ceremony",
+    "hashes": {
+      "circuits/age.circom": "f071d94ea86f64426d1bd489d163bad79690f19c7b2db496defbc55bf65d0ca8",
+      "artifacts/age.r1cs": "79c57e3cadc20876f8b7b75b1c8bf7832e9a77c91204bc919e7312dfaa3e3e61",
+      "artifacts/age_js/age.wasm": "833ea39083206809213c00941282b911ac4225922eb2e7fc6e52ee4c4e3e8c19",
+      "artifacts/age_final.zkey": "fa35d19a2adc444c1cb7c7e93b3725b247c4d92f32bb0955d96ac4a24082f58b",
+      "artifacts/verification_key.json": "37a0ca27418c0985a674e3b2d4b2826ab14d6d59688fcd9a21f238b994c6c077"
+    }
+  },
+  "compile": "circom compiler 2.2.3\n\u001b[32mtemplate instances\u001b[0m: 245\nnon-linear constraints: 5117\nlinear constraints: 0\npublic inputs: 6\nprivate inputs: 5\npublic outputs: 1\nwires: 5120\nlabels: 24104\n\u001b[32mWritten successfully:\u001b[0m artifacts/age.r1cs\n\u001b[32mWritten successfully:\u001b[0m artifacts/age.sym\n\u001b[32mWritten successfully:\u001b[0m artifacts/age_js/age.wasm\n\u001b[32mEverything went okay\u001b[0m\n",
+  "cases": [
+    {
+      "name": "Registrasi tanpa bukti ditolak",
+      "passed": true,
+      "elapsedMs": 16.11389999999983
+    },
+    {
+      "name": "Permintaan verifikasi tanpa bukti ditolak",
+      "passed": true,
+      "elapsedMs": 31.973500000000058
+    },
+    {
+      "name": "Di bawah batas: witness gagal dan registrasi terkunci",
+      "passed": true,
+      "elapsedMs": 64.75520000000006
+    },
+    {
+      "name": "Tepat pada batas: bukti diterima dan akun dibuat",
+      "passed": true,
+      "elapsedMs": 891.9355999999998,
+      "detail": {
+        "publicSignals": 7
+      }
+    },
+    {
+      "name": "Di atas batas: bukti diterima",
+      "passed": true,
+      "elapsedMs": 594.7782000000002
+    },
+    {
+      "name": "Tanggal lahir diubah tanpa tanda tangan baru: witness gagal",
+      "passed": true,
+      "elapsedMs": 199.5324999999998
+    },
+    {
+      "name": "Tanda tangan diubah: witness gagal",
+      "passed": true,
+      "elapsedMs": 130.11909999999943
+    },
+    {
+      "name": "Rahasia pemegang diubah: witness gagal",
+      "passed": true,
+      "elapsedMs": 138.46419999999944
+    },
+    {
+      "name": "Atribut tanpa tanda tangan penerbit: witness gagal",
+      "passed": true,
+      "elapsedMs": 132.27739999999994
+    },
+    {
+      "name": "Bukti sah dari penerbit asing ditolak platform",
+      "passed": true,
+      "elapsedMs": 1649.8593
+    },
+    {
+      "name": "Bukti rusak ditolak oleh verifikasi kriptografis",
+      "passed": true,
+      "elapsedMs": 585.2449000000006,
+      "detail": {
+        "reason": "Cryptographic verification failed"
+      }
+    },
+    {
+      "name": "Bukti tidak lengkap ditolak",
+      "passed": true,
+      "elapsedMs": 610.2860000000001
+    },
+    {
+      "name": "Bukti tidak dapat dipakai ulang pada sesi sama",
+      "passed": true,
+      "elapsedMs": 46.815700000000106
+    },
+    {
+      "name": "Bukti tidak dapat dipakai pada sesi lain",
+      "passed": true,
+      "elapsedMs": 29.88340000000062
+    },
+    {
+      "name": "Challenge publik dimodifikasi: bukti gagal kriptografis",
+      "passed": true,
+      "elapsedMs": 54.97260000000006
+    },
+    {
+      "name": "Ambang usia berbeda: bukti ditolak platform",
+      "passed": true,
+      "elapsedMs": 556.9847
+    },
+    {
+      "name": "Tanggal pemeriksaan berbeda: bukti ditolak platform",
+      "passed": true,
+      "elapsedMs": 540.2955999999995
+    },
+    {
+      "name": "Tanggal batas berbeda: bukti ditolak platform",
+      "passed": true,
+      "elapsedMs": 700.2891999999993
+    },
+    {
+      "name": "Kunci publik penerbit pada witness diganti: tanda tangan gagal",
+      "passed": true,
+      "elapsedMs": 1336.6566000000003
+    },
+    {
+      "name": "Field privat tidak diterima endpoint verifier",
+      "passed": true,
+      "elapsedMs": 35.751399999999194
+    },
+    {
+      "name": "Tanggal tidak valid ditolak penerbit",
+      "passed": true,
+      "elapsedMs": 1397.388500000001
+    },
+    {
+      "name": "Batas ulang tahun kabisat mengikuti aturan 1 Maret",
+      "passed": true,
+      "elapsedMs": 240.34699999999975,
+      "detail": {
+        "before": "20080228",
+        "after": "20080301",
+        "scope": "Witness constraints; separate from default demo policy"
+      }
+    },
+    {
+      "name": "Tanggal lahir, rahasia, dan tanda tangan tidak ada di transkrip verifier",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(!publicText.includes('\"' + value + '\"'))\n"
+    }
+  ],
+  "passed": 22,
+  "total": 23,
+  "samples": [
+    {
+      "iteration": 1,
+      "proofMs": 550.6106,
+      "verificationMs": 13.626699999998891,
+      "proofBytes": 721,
+      "requestBytes": 1056
+    },
+    {
+      "iteration": 2,
+      "proofMs": 486.3782999999985,
+      "verificationMs": 34.648700000001554,
+      "proofBytes": 722,
+      "requestBytes": 1058
+    },
+    {
+      "iteration": 3,
+      "proofMs": 517.9316999999992,
+      "verificationMs": 11.683100000000195,
+      "proofBytes": 720,
+      "requestBytes": 1055
+    },
+    {
+      "iteration": 4,
+      "proofMs": 515.0794999999998,
+      "verificationMs": 18.84009999999944,
+      "proofBytes": 723,
+      "requestBytes": 1059
+    },
+    {
+      "iteration": 5,
+      "proofMs": 577.1733000000004,
+      "verificationMs": 11.83430000000044,
+      "proofBytes": 723,
+      "requestBytes": 1058
+    },
+    {
+      "iteration": 6,
+      "proofMs": 568.7294999999976,
+      "verificationMs": 21.924800000000687,
+      "proofBytes": 722,
+      "requestBytes": 1058
+    },
+    {
+      "iteration": 7,
+      "proofMs": 504.67429999999877,
+      "verificationMs": 24.714799999997922,
+      "proofBytes": 726,
+      "requestBytes": 1062
+    },
+    {
+      "iteration": 8,
+      "proofMs": 553.2380999999987,
+      "verificationMs": 31.19720000000234,
+      "proofBytes": 723,
+      "requestBytes": 1059
+    },
+    {
+      "iteration": 9,
+      "proofMs": 517.7131000000008,
+      "verificationMs": 14.258499999999913,
+      "proofBytes": 725,
+      "requestBytes": 1059
+    },
+    {
+      "iteration": 10,
+      "proofMs": 502.23199999999997,
+      "verificationMs": 14.598999999998341,
+      "proofBytes": 720,
+      "requestBytes": 1056
+    }
+  ],
+  "summary": {
+    "proofMs": {
+      "n": 10,
+      "mean": 529.3760399999994,
+      "median": 517.8224,
+      "min": 486.3782999999985,
+      "max": 577.1733000000004,
+      "sampleStdDev": 30.769295623368116
+    },
+    "verificationMs": {
+      "n": 10,
+      "mean": 19.732719999999972,
+      "median": 16.71954999999889,
+      "min": 11.683100000000195,
+      "max": 34.648700000001554,
+      "sampleStdDev": 8.199803072676703
+    },
+    "proofBytes": {
+      "n": 10,
+      "mean": 722.5,
+      "median": 722.5,
+      "min": 720,
+      "max": 726,
+      "sampleStdDev": 1.9578900207451218
+    },
+    "requestBytes": {
+      "n": 10,
+      "mean": 1058,
+      "median": 1058,
+      "min": 1055,
+      "max": 1062,
+      "sampleStdDev": 2
+    }
+  }
+}

@@ -1,0 +1,380 @@
+[
+  {
+    "role": "issuer",
+    "method": "POST",
+    "path": "/credential",
+    "status": 200
+  },
+  {
+    "role": "issuer",
+    "method": "POST",
+    "path": "/credential",
+    "status": 200
+  },
+  {
+    "role": "issuer",
+    "method": "POST",
+    "path": "/credential",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/register",
+    "status": 400
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 400
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/register",
+    "status": 400
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/register",
+    "status": 201
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 400
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 400
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 400
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 400
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/register",
+    "status": 400
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 400
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 400
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 400
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 400
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 400
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 400
+  },
+  {
+    "role": "issuer",
+    "method": "POST",
+    "path": "/credential",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "GET",
+    "path": "/api/session",
+    "status": 200
+  },
+  {
+    "role": "verifier",
+    "method": "POST",
+    "path": "/api/verify",
+    "status": 200
+  }
+]

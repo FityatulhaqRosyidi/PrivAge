@@ -1,0 +1,43 @@
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+import {mkdir, writeFile} from 'node:fs/promises';
+import {startServers} from '../server.mjs';
+
+await mkdir('results', {recursive: true});
+const system = await startServers({verifierPort: 0, issuerPort: 0});
+let browser;
+const cases = [];
+const payloads = [];
+try {
+  browser = await chromium.launch({channel: 'msedge', headless: true});
+  const page = await browser.newPage({viewport: {width:1100,height:1000}});
+  page.setDefaultTimeout(120000);
+  page.on('request', req => {if(req.url().startsWith(system.verifierOrigin+'/api/') && req.postData()) payloads.push({url:req.url(),body:JSON.parse(req.postData())});});
+  await page.goto(system.verifierOrigin);
+  assert.equal(await page.locator('#register').isDisabled(),true);
+  await page.locator('#issue').click();
+  await page.waitForFunction(()=>!document.querySelector('#prove').disabled);
+  await page.locator('#prove').click();
+  await page.waitForFunction(()=>!document.querySelector('#register').disabled);
+  const metrics = await page.locator('#metrics').evaluate(el=>({...el.dataset}));
+  await page.locator('#register').click();
+  await page.waitForFunction(()=>document.querySelector('#registered').textContent.includes('berhasil dibuat'));
+  cases.push({name:'Browser: tepat pada batas, proof lokal, verifikasi, registrasi',passed:true,metrics});
+  await page.screenshot({path:'results/browser-success.png',fullPage:true});
+  await page.locator('#subject').selectOption('below');
+  await page.locator('#issue').click();
+  await page.waitForFunction(()=>!document.querySelector('#prove').disabled);
+  const before = payloads.filter(p=>p.url.endsWith('/api/verify')).length;
+  await page.locator('#prove').click();
+  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('tidak dapat diterima'));
+  assert.equal(await page.locator('#register').isDisabled(),true);
+  assert.equal(payloads.filter(p=>p.url.endsWith('/api/verify')).length,before);
+  cases.push({name:'Browser: di bawah batas, proof gagal, registrasi terkunci',passed:true});
+  const serial = JSON.stringify(payloads);
+  for (const key of ['birthDate','secret','R8x','R8y','S']) assert.ok(!serial.includes('"'+key+'"'));
+  cases.push({name:'Browser: tidak mengirim field witness privat ke verifier',passed:true});
+  const report={recordedAt:new Date().toISOString(),browser:await browser.version(),mode:'Headless Microsoft Edge, one successful timing sample; not a statistical browser benchmark',cases,verifierRequests:payloads};
+  await writeFile('results/browser.json',JSON.stringify(report,null,2));
+  console.log(JSON.stringify({browser:report.browser,cases},null,2));
+} finally {if(browser)await browser.close();await system.close();}
+process.exit(0);

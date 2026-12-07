@@ -1,0 +1,23 @@
+{
+  "name": "privage-research-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node server.mjs",
+    "test": "node scripts/evaluate.mjs",
+    "test:browser": "node scripts/browser-test.mjs"
+  },
+  "overrides": {
+    "underscore": "1.13.8",
+    "ws": "8.23.1"
+  },
+  "dependencies": {
+    "circom2": "0.2.23",
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "playwright-core": "1.65.2",
+    "snarkjs": "0.7.6"
+  }
+}
