@@ -1,0 +1,93 @@
+{
+  "recordedAt": "2026-12-07T12:38:46.233Z",
+  "scope": "CLI regression; not a replacement for the historical web benchmark",
+  "node": "v24.18.0",
+  "passed": 21,
+  "total": 21,
+  "cases": [
+    {
+      "name": "Registrasi tanpa sesi/bukti ditolak",
+      "passed": true
+    },
+    {
+      "name": "Permintaan tanpa proof ditolak",
+      "passed": true
+    },
+    {
+      "name": "Di bawah batas gagal membentuk witness",
+      "passed": true
+    },
+    {
+      "name": "Tepat pada batas diterima dan akun dibuat",
+      "passed": true
+    },
+    {
+      "name": "Di atas batas diterima; paket hanya berisi data publik",
+      "passed": true
+    },
+    {
+      "name": "Tanggal lahir diubah ditolak rangkaian",
+      "passed": true
+    },
+    {
+      "name": "Tanda tangan diubah ditolak rangkaian",
+      "passed": true
+    },
+    {
+      "name": "Rahasia diubah ditolak rangkaian",
+      "passed": true
+    },
+    {
+      "name": "Tanda tangan kosong ditolak rangkaian",
+      "passed": true
+    },
+    {
+      "name": "Proof sah dari issuer asing ditolak",
+      "passed": true
+    },
+    {
+      "name": "Proof rusak dan tidak lengkap ditolak",
+      "passed": true
+    },
+    {
+      "name": "Replay pada sesi sama dan sesi berbeda ditolak",
+      "passed": true
+    },
+    {
+      "name": "Mengganti challenge tidak memperbaiki proof lama",
+      "passed": true
+    },
+    {
+      "name": "Parameter minimumAge berbeda ditolak",
+      "passed": true
+    },
+    {
+      "name": "Parameter referenceDate berbeda ditolak",
+      "passed": true
+    },
+    {
+      "name": "Parameter cutoffDate berbeda ditolak",
+      "passed": true
+    },
+    {
+      "name": "Field privat dan bilangan publik tidak sah ditolak",
+      "passed": true
+    },
+    {
+      "name": "Tanggal tidak sah dan aturan kabisat",
+      "passed": true
+    },
+    {
+      "name": "Issuer membutuhkan atribut dan parameter sesi yang valid",
+      "passed": true
+    },
+    {
+      "name": "Input JSON rusak, terlalu besar, dan file hilang ditolak",
+      "passed": true
+    },
+    {
+      "name": "Dua proses CLI: paste JSON, file manual, registrasi, replay, dan gagal usia",
+      "passed": true
+    }
+  ]
+}

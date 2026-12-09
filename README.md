@@ -1,61 +1,120 @@
-# PrivAge
+# PrivAge — CLI
 
-Prototipe penelitian verifikasi batas usia dengan Groth16, beserta makalah filsafat ilmu dan bukti pengujiannya.
+Dua program terminal yang berjalan terpisah:
 
-- [Makalah lengkap](makalah_filsafat_ilmu.md)
-- [Catatan penyusunan dan pemeriksaan sumber](catatan_penyusunan_makalah.md)
-- [Hasil pengujian dan pengukuran](results/evaluation.json)
-- [Data pengukuran CSV](results/measurements.csv)
-- [Pengujian browser](results/browser.json)
-- [Kebutuhan awal](PRD.md)
+- **Issuer:** menerbitkan atribut privat sintetis dan membuat proof Groth16.
+- **Verifier / Anstigram:** menerima proof yang dimasukkan pengguna, memverifikasinya, lalu mengizinkan registrasi akun demo.
 
-## Menjalankan
+Tidak ada browser, server HTTP, atau pengiriman proof otomatis. Rangkaian Groth16, format proof, kebijakan usia, dan pemeriksaan verifier dipertahankan.
 
-Prasyarat: Node.js dan npm. Pengujian browser menggunakan Microsoft Edge yang terpasang lokal. Versi yang dipakai pada eksperimen dicatat di `results/evaluation.json`.
+## Persiapan
+
+Buka PowerShell di `D:\Github\PrivAge`. Pada instalasi baru, jalankan:
 
 ```powershell
 npm.cmd ci
 npm.cmd run setup
-npm.cmd start
 ```
 
-Jika npm pada lingkungan Anda memerlukan sertifikat sistem Windows, jalankan npm melalui Node dengan opsi `--use-system-ca`; jangan menonaktifkan pemeriksaan sertifikat TLS.
+Jika `node_modules/` dan artefak Groth16 sudah tersedia, langsung jalankan kedua CLI. Setup tidak perlu diulang untuk refactor ini karena rangkaian tidak berubah. Setelah mengubah rangkaian dan menjalankan setup baru, mulai ulang kedua CLI.
 
-Buka **http://127.0.0.1:3100**. Penerbit simulasi berjalan di **http://127.0.0.1:3101**. Pilih identitas sintetis, ambil atribut, buat bukti, lalu daftarkan nama akun demo. Bukti dibuat oleh snarkjs di browser. Server verifier menerima objek `proof` dan `publicSignals`; tanggal lahir, rahasia, dan tanda tangan tidak dikirim ke endpoint verifikasi.
+## Menjalankan dua terminal
 
-Artefak untuk workspace saat ini sudah tersedia dalam `artifacts/`. Perintah `setup` diperlukan pada checkout baru atau setelah rangkaian berubah; proses ini membuat kunci baru. Mulai ulang server setelah membangun ulang kunci. Artefak build dan `node_modules` tidak disertakan dalam Git.
+**Terminal 1 — issuer**
 
-## Mengulang evaluasi
+```powershell
+cd D:\Github\PrivAge
+npm.cmd run issuer
+```
+
+Issuer membuat kunci sementara dan menyimpan **kunci publik saja** ke `runtime/issuer-public.json`. Tunggu bantuan issuer muncul, kemudian jalankan verifier.
+
+**Terminal 2 — verifier**
+
+```powershell
+cd D:\Github\PrivAge
+npm.cmd run verifier
+```
+
+Verifier memuat kunci issuer satu kali saat mulai. Kunci kepercayaan tidak diambil dari proof pengguna. Jika issuer dimulai ulang dan kuncinya berubah, mulai ulang verifier juga.
+
+## Alur demo
+
+Perintah berikut diketik **di dalam CLI yang sudah berjalan**, bukan sebagai perintah PowerShell.
+
+| Urutan | Terminal | Perintah | Hasil |
+| --- | --- | --- | --- |
+| 1 | Issuer | `issue exact` | Atribut privat untuk pengguna tepat pada batas usia disimpan di memori issuer |
+| 2 | Verifier | `session` | Parameter sesi ditampilkan dan disimpan ke `runtime/request.json` |
+| 3 | Issuer | `prove @runtime/request.json` | Proof dibuat, ditampilkan, dan disimpan ke `runtime/proof.json` |
+| 4 | Verifier | `verify @runtime/proof.json` | Pengguna meminta verifier membaca dan memeriksa proof tersebut |
+| 5 | Verifier | `register pengguna_demo` | Akun dibuat jika sesi berhasil diverifikasi |
+
+**Tempel manual JSON juga didukung.** Salin JSON satu baris dari keluaran verifier, lalu ketik di issuer:
+
+```text
+prove {JSON parameter sesi yang disalin}
+```
+
+Salin JSON satu baris dari keluaran issuer, lalu ketik di verifier:
+
+```text
+verify {JSON paket proof yang disalin}
+```
+
+Ganti seluruh bagian `{...}` dengan JSON sebenarnya, tanpa menambah kurung lagi. Paket harus berisi **`proof` dan `publicSignals`**, bukan hanya objek `proof`. Alternatif `@file` menerima JSON yang diformat beberapa baris. Path relatif dihitung dari folder proyek; untuk path dengan spasi, gunakan `@"D:\folder saya\proof.json"`.
+
+File tidak dibaca otomatis oleh layanan lain. Menulis `runtime/proof.json` belum membuat verifier menerima proof; pengguna tetap harus menjalankan `verify`.
+
+## Perintah
+
+| Issuer | Fungsi |
+| --- | --- |
+| `issue exact` | Tanggal lahir 1 Desember 2010; tepat pada batas |
+| `issue above` | Tanggal lahir 30 November 2010; di atas batas |
+| `issue below` | Tanggal lahir 2 Desember 2010; di bawah batas |
+| `issue leap` | Tanggal lahir 29 Februari 2008; data uji kabisat |
+| `show` | Menampilkan atribut **privat** aktif di terminal issuer; jangan salin atribut ini ke verifier |
+| `prove <JSON atau @file>` | Membuat proof dari atribut aktif dan parameter sesi verifier |
+
+| Verifier | Fungsi |
+| --- | --- |
+| `session` | Membuat sesi aktif baru dengan challenge acak, berlaku lima menit |
+| `verify <JSON atau @file>` | Memeriksa proof terhadap sesi aktif dan kebijakan verifier |
+| `register <username>` | Membuat satu akun demo setelah verifikasi berhasil |
+
+Kedua CLI mendukung `help` dan `exit`. Ctrl+C juga menghentikan proses. Atribut, kunci privat issuer, sesi, dan akun hanya berada di memori proses masing-masing. File di `runtime/` berisi kunci publik, permintaan publik, dan paket proof; folder ini diabaikan Git.
+
+Untuk percobaan lain, buat `session` baru dan ulangi penerbitan/pembuktian. Proof sesi lama akan ditolak. `issue below` dapat menerbitkan atribut autentik, tetapi atribut itu gagal menghasilkan proof kelayakan usia. File proof lama dibersihkan saat `issue` atau `prove` dimulai agar tidak tertukar dengan hasil percobaan baru.
+
+## Pengujian
 
 ```powershell
 npm.cmd test
-npm.cmd run test:browser
 ```
 
-Jalankan berurutan agar kedua pengujian tidak berebut CPU saat pengukuran. Skrip memakai port lokal sementara dan menutup layanan setelah selesai. `npm.cmd test` mencatat sepuluh pengukuran setelah pengujian fungsional dan satu pemanasan khusus. Durasi `fullProve` mencakup pembacaan artefak lokal, perhitungan witness, dan pembentukan bukti; durasi verifikasi hanya mencakup `groth16.verify`. Angka browser merupakan satu observasi alur dengan pemuatan berkas melalui HTTP lokal, sehingga tidak boleh digabung dengan statistik Node.js.
+Pengujian mencakup kendala rangkaian, atribut palsu, issuer asing, proof rusak, konteks berbeda, replay, serta alur dua proses CLI dengan tempel JSON dan input file manual. Pengujian menggunakan folder runtime sementara yang terpisah dari sesi demo. Hasil disimpan ke `results/cli-tests.json`.
 
-Pesan `Error in template` pada kasus negatif merupakan penolakan kendala yang sengaja diuji. Gunakan status `PASS`/`FAIL` dan kode keluar proses untuk menilai keberhasilan pengujian. Skrip akan menimpa berkas hasil akhir; salin hasil yang ingin dipertahankan sebelum mengulang eksperimen. Pengukuran baru tidak otomatis memperbarui angka di makalah.
+Pesan `Error in template` pada kasus negatif merupakan penolakan kendala yang memang diuji. Gunakan status `PASS`/`FAIL` dan kode keluar proses untuk menilai hasil.
 
-## Struktur
+## Struktur kode
 
-| Lokasi | Isi |
+| File | Tanggung jawab |
 | --- | --- |
-| `circuits/age.circom` | Autentikasi atribut EdDSA-Poseidon, batas usia, pengikat sesi |
-| `Issuer/issuer.mjs` | Penerbit atribut sintetis dengan kunci sementara |
-| `Anstigram/` | Verifier dan antarmuka browser |
-| `lib/policy.mjs` | Validasi kalender, penghitungan tanggal batas, format field |
-| `server.mjs` | Layanan HTTP lokal untuk dua peran |
-| `scripts/setup.mjs` | Kompilasi, penyiapan parameter, dan verifikasi kunci |
-| `scripts/compile.mjs` | Pembungkus WASI dengan penanganan path Windows |
-| `scripts/evaluate.mjs` | Pengujian fungsional dan pengukuran berulang |
-| `scripts/browser-test.mjs` | Pengujian browser otomatis dengan Playwright |
-| `results/` | Hasil mentah, transkrip publik, log, dan bukti visual |
-| `artifacts/manifest.json` | Hash SHA-256 artefak yang dibangun |
+| `Issuer/cli.mjs` | Perintah penerbitan atribut dan pembentukan proof |
+| `Issuer/issuer.mjs` | Penandatanganan atribut dan pembuktian Groth16 |
+| `Anstigram/cli.mjs` | Input manual proof dan perintah registrasi |
+| `Anstigram/verifier.mjs` | Pemeriksaan konteks, proof, sesi, dan izin registrasi |
+| `lib/cli.mjs` | Pembacaan perintah/JSON dan penyimpanan file publik |
+| `lib/policy.mjs` | Kebijakan usia dan validasi kalender |
+| `circuits/age.circom` | Autentikasi atribut, perbandingan tanggal, pengikat sesi |
+| `scripts/setup.mjs`, `scripts/compile.mjs` | Pembangunan artefak Groth16 |
+| `scripts/test-cli.mjs` | Pengujian regresi dan integrasi CLI |
 
-## Ruang lingkup
+## Laporan dan batas prototipe
 
-Tanggal pemeriksaan demo adalah **1 Desember 2026**, bukan tanggal sistem yang bergerak. Ambang usia adalah **16 tahun**. Kelahiran 29 Februari mencapai ulang tahun pada 1 Maret pada tahun nonkabisat menurut aturan prototipe.
+[Makalah](makalah_filsafat_ilmu.md), [PRD](PRD.md), dan hasil penelitian lama dalam `results/` tetap menjadi catatan **versi web sebelum refactor**. Angka dan pengujian browser dalam makalah tidak dinyatakan sebagai hasil versi CLI. Bagian laporan yang terdampak dijelaskan dalam [REFACTOR.md](REFACTOR.md).
 
-Penerbit hanya mengesahkan identitas sintetis yang sudah ditentukan. Penerbit juga mengetahui rahasia pemegang. Tidak ada validasi identitas pemerintah, pengikatan manusia ke kredensial, pencabutan kredensial, pembatasan satu akun per orang, atau penyimpanan akun permanen. Layanan berada dalam satu proses, memakai HTTP loopback, dan parameter Groth16 dibuat oleh satu operator. Prototipe ini belum siap dipublikasikan sebagai layanan identitas atau media sosial produksi.
+Kebijakan demo tetap memakai tanggal pemeriksaan **1 Desember 2026** dan ambang **16 tahun**, bukan tanggal komputer saat ini. Pada tahun nonkabisat, ulang tahun 29 Februari diperlakukan mulai 1 Maret.
 
-Privasi yang diuji adalah tidak dikirimkannya field dan nilai privat ke verifier pada alur yang diuji. Parameter publik, hasil kelayakan, nama akun, dan metadata koneksi tetap diketahui platform. Pengujian bukan audit keamanan independen atau pembuktian formal keamanan seluruh aplikasi.
+Issuer masih merupakan simulasi dengan data sintetis dan mengetahui rahasia pemegang. Pada versi ini issuer juga menjalankan pembuktian. Dua proses CLI belum merupakan isolasi infrastruktur antarorganisasi. Belum ada validasi identitas pemerintah, pencabutan kredensial, pengikatan kredensial pada manusia, pembatasan satu akun per orang, atau penyimpanan akun permanen.

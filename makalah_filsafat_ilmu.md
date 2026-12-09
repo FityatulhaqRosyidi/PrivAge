@@ -145,6 +145,21 @@ Prototipe memiliki tiga peran: penerbit simulasi, pengguna sebagai pembukti, dan
 
 Penerbit pada prototipe juga menghasilkan rahasia pemegang dan menyerahkannya kepada browser. Konsekuensinya, penerbit mengetahui rahasia tersebut dan secara prinsip dapat membentuk bukti. Implementasi ini menguji autentikasi atribut dan pembatasan pengungkapan kepada platform; implementasi belum menjamin bahwa hanya pemilik identitas dunia nyata yang dapat mengoperasikan kredensialnya.
 
+Alur pada Gambar 1 menunjukkan implementasi CLI setelah perubahan antarmuka. Uraian tentang browser dan satu proses pada paragraf sebelumnya merujuk versi web yang digunakan dalam eksperimen awal; uraian itu belum berlaku untuk versi CLI. Pada versi CLI, issuer dan verifier berjalan sebagai dua proses terpisah. Pengguna memindahkan parameter sesi serta paket bukti secara manual, baik dengan menempel JSON maupun memberikan lokasi berkas. Atribut privat dan kunci penandatanganan tetap berada dalam memori issuer.
+
+```mermaid
+flowchart TD
+    A[Issuer: terbitkan atribut privat] --> B[Verifier: buat sesi dan parameter publik]
+    B --> C[Pengguna memasukkan parameter ke issuer]
+    C --> D[Issuer: buat proof Groth16]
+    D --> E[Pengguna memasukkan proof ke verifier]
+    E --> F{Proof dan kebijakan sah?}
+    F -- Ya --> G[Verifier: izinkan registrasi]
+    F -- Tidak --> H[Registrasi ditolak]
+```
+
+**Gambar 1.** Alur penerbitan atribut, pembentukan bukti, verifikasi, dan registrasi pada prototipe CLI. Berkas `request.json` dan `proof.json` hanya menjadi sarana pemindahan data publik yang dipilih pengguna; verifier tidak menerima atribut privat.
+
 ### 5.2. Relasi yang diwujudkan dalam rangkaian
 
 Tanggal lahir dikodekan sebagai bilangan `YYYYMMDD`. Pengodean ini mempertahankan urutan kronologis untuk tanggal sah. Server menghitung tanggal lahir paling akhir yang memenuhi syarat, disebut tanggal batas. Ketepatan kalender diperiksa penerbit saat penerbitan dan server saat menetapkan kebijakan; rangkaian memeriksa batas bit dan perbandingan terhadap tanggal batas.

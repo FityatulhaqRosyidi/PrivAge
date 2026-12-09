@@ -1,6 +1,8 @@
 import {randomBytes} from 'node:crypto';
 import {buildEddsa} from 'circomlibjs';
-import {parseDate} from '../lib/policy.mjs';
+import {groth16} from 'snarkjs';
+import {fileURLToPath} from 'node:url';
+import {parseDate, canonicalField} from '../lib/policy.mjs';
 
 export const SUBJECTS = Object.freeze({
   below: {label: 'Di bawah batas', birthDate: '2010-12-02'},
@@ -28,4 +30,20 @@ export async function createIssuer() {
     if (!Object.hasOwn(SUBJECTS, subject)) throw new Error('Unknown synthetic subject');
     return issueDate(SUBJECTS[subject].birthDate);
   }};
+}
+
+export async function proveAge(credential, inputs) {
+  if (!credential) throw new Error('Ambil atribut dengan perintah issue terlebih dahulu.');
+  const fields = ['issuerAx', 'issuerAy', 'cutoffDate', 'referenceDate', 'minimumAge', 'challenge'];
+  if (!inputs || Object.keys(inputs).length !== fields.length || !fields.every(key => canonicalField(inputs[key]))) {
+    throw new Error('Parameter sesi verifier tidak valid.');
+  }
+  if (inputs.issuerAx !== credential.issuerAx || inputs.issuerAy !== credential.issuerAy) {
+    throw new Error('Kunci issuer berbeda. Mulai ulang verifier setelah mengganti issuer.');
+  }
+  return groth16.fullProve(
+    {...credential, ...inputs},
+    fileURLToPath(new URL('../artifacts/age_js/age.wasm', import.meta.url)),
+    fileURLToPath(new URL('../artifacts/age_final.zkey', import.meta.url))
+  );
 }
